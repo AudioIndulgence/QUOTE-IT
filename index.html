@@ -25,16 +25,8 @@
     .img-thumb { max-width: 300px; max-height: 300px; border-radius: 6px; }
     .extra-thumb { max-width: 180px; max-height: 180px; border-radius: 6px; }
 
-    .showcase-wrap { margin-top: 6px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
-    .card { border: 1px solid #ddd; border-radius: 10px; padding: 8px; background: #fff; display: flex; flex-direction: column; align-items: center; }
-    .card img { width: 100%; height: 100px; object-fit: cover; border-radius: 6px; }
-    .pill { display:inline-block; font-size: 12px; padding: 2px 8px; border: 1px solid #e5e7eb; border-radius: 999px; color:#374151; background:#f9fafb; }
     .muted { color: #6b7280; font-size: 12px; }
     .hint { color:#374151; font-size: 12px; }
-
-    .email-showcase { display:flex; flex-wrap:wrap; gap:10px; }
-    .email-showcase img { max-width:48%; border-radius:6px; }
 
     /* --- Aerpro / TDJ block --- */
     .ap-hint { color:#666; font-size: 13px; margin: 6px 0 10px; }
@@ -79,16 +71,100 @@
     opacity: 1;
     background: #d1d5db;
   }
+
+    .fitment-filters { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px; }
+    .fitment-filters[hidden], .fitment-filters button[hidden], #headUnitPartsPanel[hidden],
+    #headUnitChooseStyle[hidden], #headUnitVehicleNotice[hidden] { display:none; }
+    #headUnitChooseStyle, #headUnitVehicleNotice { margin:4px 0 10px; color:#62506c; font-size:13px; }
+    .head-unit-category, .audio-category { font:inherit; font-weight:bold; }
+    #audioSpeakerFilters, #audioSubwooferFilters {
+      display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin:0 0 10px;
+    }
+    #audioSpeakerFilters[hidden], #audioSubwooferFilters[hidden], #audioSelectionNotice[hidden] { display:none; }
+    #audioSpeakerFilters .fitment-filters, #audioSubwooferFilters .fitment-filters { margin:0; }
+    .audio-size-label { display:inline-flex; align-items:center; gap:6px; font-size:14px; }
+    .audio-size-label select { min-height:40px; border:1px solid #d5b8df; border-radius:8px; padding:4px 8px; background:#fff; font:inherit; }
+    #audioSelectionNotice { color:#62506c; font-size:13px; margin:6px 0 10px; }
+    .fitment-count { margin-inline-start:5px; font-size:11px; color:#633c72; white-space:nowrap; }
+    #headUnitPartsPanel h3 { margin-bottom:4px; }
+    #headUnitPartsPanel .ap-hint { margin-top:2px; }
+    #apPartsTotalLabel { font-size:14px; }
+    .fitment-filters button {
+      border:1px solid #d5b8df; border-radius:20px; background:#fff; color:#49285a;
+      padding:5px 13px; min-height:40px; font:inherit; font-size:14px; font-weight:bold; cursor:pointer;
+    }
+    .fitment-filters button[aria-pressed="true"] { background:#f2e6f7; border-color:#71398a; }
+    .fitment-filters button:focus-visible { outline:2px solid #71398a; outline-offset:2px; }
+    .quote-price-toggle { display:inline-flex; align-items:center; gap:8px; min-height:44px; font-size:14px; cursor:pointer; }
+    .quote-price-toggle input { width:18px; height:18px; margin:0; accent-color:#71398a; }
+
+    /* Extras chooser only; leave the email layout and totals alone. */
+    .extras-heading { display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin:14px 0 8px; }
+    .extras-heading h3 { margin:0; }
+    #extrasSelectedCount { font-size:13px; color:#62506c; white-space:nowrap; }
+    .extras-inline, .extras-menu-list { display:grid; gap:4px; }
+    .extra.extras-row {
+      display:grid; grid-template-columns:minmax(0,1fr) 92px; align-items:center; gap:7px;
+      padding:3px 7px; margin:0; border-color:#ded6e2; box-sizing:border-box;
+    }
+    .extras-row.is-selected { border-color:#a879b8; background:#f7eef9; }
+    .extras-pick {
+      display:grid; grid-template-columns:21px 34px minmax(0,1fr); gap:6px; align-items:center;
+      min-width:0; min-height:44px; cursor:pointer; font-size:14px; line-height:1.22;
+    }
+    .extras-pick input { width:19px; height:19px; accent-color:#71398a; margin:0; }
+    .extras-row .extra-thumb { display:block; width:34px; height:34px; object-fit:contain; background:white; }
+    .extras-pick-name { overflow-wrap:anywhere; }
+    .extras-currency { position:relative; min-width:0; }
+    .extras-currency > span { position:absolute; inset-inline-start:7px; top:50%; transform:translateY(-50%); color:#665971; pointer-events:none; font-size:13px; }
+    .extras-currency input[type="number"] {
+      width:100%; height:36px; box-sizing:border-box; margin:0; padding:4px 4px 4px 18px;
+      font:inherit; font-size:16px; background:#fff; color:#21192a;
+    }
+    #extrasMoreBtn, #extrasMenuClose {
+      min-height:44px; border:1px solid #d5b8df; border-radius:8px; background:#f7effb; color:#602878;
+      padding:6px 12px; font-size:14px; font-weight:bold; cursor:pointer;
+    }
+    #extrasMoreBtn { margin-top:6px; display:inline-flex; align-items:center; gap:8px; }
+    #extrasMoreBtn[hidden], #extrasSelectedCount[hidden] { display:none; }
+    .extras-chevron { width:7px; height:7px; display:inline-block; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg); margin-top:-4px; }
+    #extrasMenu {
+      box-sizing:border-box; position:fixed; inset:auto; padding:0; margin:0; border:1px solid #d6c3df;
+      border-radius:10px; box-shadow:0 10px 32px #2d14323d; color:#21192a; background:#fff;
+      max-width:none; max-height:none; z-index:10000; overflow:hidden;
+    }
+    #extrasMenu[open] { display:flex; flex-direction:column; }
+    #extrasMenu:not([open]) { display:none; }
+    #extrasMenu::backdrop { background:#27163326; }
+    .extras-menu-head { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 8px 6px 11px; border-bottom:1px solid #eee6f1; flex:none; }
+    .extras-menu-list { padding:6px; overflow-y:auto; min-height:0; overscroll-behavior:contain; }
+    :is(.extras-row,#extrasMoreBtn,#extrasMenuClose) :focus-visible,
+    :is(#extrasMoreBtn,#extrasMenuClose):focus-visible { outline:2px solid #9151a4; outline-offset:2px; }
+    @media (max-width:450px) {
+      .extra.extras-row { grid-template-columns:minmax(0,1fr) 74px; gap:5px; }
+      .extras-pick { grid-template-columns:20px 26px minmax(0,1fr); gap:4px; }
+      .extras-row .extra-thumb { width:26px; height:30px; }
+    }
 </style>
 </head>
 <body>
   <button id="refreshQuoteBtn" title="New Quote (Refresh)" onclick="window.location.reload();">↻</button>
   <h2>Car Audio Email Quote Generator</h2>
-  <div class="hint" style="margin:0 0 14px 0; padding:10px 12px; border:1px solid #e5e7eb; border-radius:8px; background:#f9fafb;">
-    Product source: this app now looks for a <b>Products</b> master tab first, then falls back to <b>Sheet1</b> for backwards compatibility.
-  </div>
   <!-- Category Selector + Product Search (search hidden for future use) -->
   <div class="category-bar" id="categoryButtons"></div>
+  <div id="headUnitFitmentFilters" class="fitment-filters" role="group" aria-label="Head unit styles" hidden>
+    <button type="button" data-fitment="double-din" aria-pressed="false" aria-controls="headUnitPartsPanel productsList">Double DIN<span class="fitment-count" hidden></span></button>
+    <button type="button" data-fitment="trapezoid" aria-pressed="false" aria-controls="headUnitPartsPanel productsList">9–10″ Trapezoid<span class="fitment-count" hidden></span></button>
+    <button type="button" data-fitment="receiver" aria-pressed="false" aria-controls="headUnitPartsPanel productsList">Radio Receivers<span class="fitment-count" hidden></span></button>
+    <button type="button" data-fitment="untagged" aria-pressed="false" aria-controls="headUnitPartsPanel productsList" hidden>Untagged<span class="fitment-count" hidden></span></button>
+  </div>
+  <p id="headUnitChooseStyle" hidden>Choose a style to see units and vehicle parts.</p>
+  <div id="audioGroupFilters" class="fitment-filters" role="group" aria-label="Audio groups" hidden>
+    <button type="button" data-audio-group="speakers" aria-pressed="false" aria-controls="productsList">Speakers <span class="fitment-count" hidden></span></button>
+    <button type="button" data-audio-group="amplifiers" aria-pressed="false" aria-controls="productsList">Amplifiers <span class="fitment-count" hidden></span></button>
+    <button type="button" data-audio-group="subwoofers" aria-pressed="false" aria-controls="productsList">Subwoofers <span class="fitment-count" hidden></span></button>
+    <button type="button" data-audio-group="other" aria-pressed="false" aria-controls="productsList" hidden>Other Audio <span class="fitment-count" hidden></span></button>
+  </div>
   <div class="flex">
     <div class="col" style="flex:1 1 100%; display:flex; align-items:flex-end; gap:10px;">
       <!-- Search is hidden (not currently used). Kept for future use. -->
@@ -123,36 +199,10 @@
 
   <!-- OEM Radio -->
   <div>
-    <label>OEM Radio (manual URL – optional)</label>
+    <label for="oemRadioManual">OEM Radio (manual URL – optional)</label>
     <input id="oemRadioManual" type="text" placeholder="https://example.com/oem.jpg" />
-    <div class="showcase-wrap">
-      <div class="flex" style="justify-content: space-between; align-items: baseline;">
-        <h3 style="margin:8px 0;">Suggested OEM Radio (Make/Year)</h3>
-        <span id="oemContext" class="muted"></span>
-      </div>
-      <div id="oemSuggested" class="grid"></div>
-      <p class="hint" style="margin-top:6px;">If no year is typed, we’ll ignore year filtering and show best matches by make.</p>
-    </div>
   </div>
 
-  <!-- Showcase Images -->
-  <div>
-    <label>Manual Showcase Images (comma-separated URLs)</label>
-    <input id="showcaseImages" type="text" placeholder="https://example.com/img1.jpg, https://example.com/img2.jpg" />
-    <div class="showcase-wrap">
-      <div class="flex" style="justify-content: space-between; align-items: baseline;">
-        <h3 style="margin:8px 0;">Suggested Showcase Images</h3>
-        <span id="showcaseContext" class="muted"></span>
-      </div>
-      <div id="showcaseFilters" class="muted" style="margin-bottom:6px; display:none;"></div>
-      <div id="suggestedShowcase" class="grid"></div>
-      <div style="margin-top:8px; display:flex; gap:8px;">
-        <button class="btn secondary" id="clearShowcaseSel" type="button">Clear Selection</button>
-        <button class="btn" id="selectAllShowcase" type="button">Select All</button>
-      </div>
-      <p class="hint" style="margin-top:6px;">Tip: If no year is typed, we’ll ignore the year filter. Rows marked “All” are generic (e.g., Dashcam installs).</p>
-    </div>
-  </div>
 <!-- Vehicle Parts (manual fallback) - removed from UI (TDJ selector used instead) -->
 <input id="vehiclePartsPrice" type="number" value="0" style="display:none;" />
 
@@ -163,8 +213,11 @@
   </div>
 
   <!-- =================== AERPRO SELECTOR + TDJ PRICING =================== -->
+  <section id="headUnitPartsPanel" aria-labelledby="headUnitPartsHeading" hidden>
   <hr />
-  <h3 style="margin-bottom:6px;">Vehicle Selector (Aerpro) & TDJ Pricing</h3>
+  <h3 id="headUnitPartsHeading">Vehicle Parts</h3>
+  <p class="ap-hint">Pick the vehicle once. Checked parts apply only to this style.</p>
+  <p id="headUnitVehicleNotice" role="status" hidden>Vehicle changed. Check the parts for each style again.</p>
   <div id="apStatus" class="hint" style="margin:6px 0;display:none;"></div>
   <div id="apDiag" class="ap-diag" style="display:none;display:none;"></div>
   <p class="ap-hint" style="display:none;">Pick the exact vehicle below. We’ll fetch the matching Aerpro parts, price them from your TDJ sheet, and you can choose which parts to include in the quote.</p>
@@ -196,21 +249,59 @@
 
   <!-- Total + actions -->
   <div class="ap-total" id="apTotalBar" style="display:none;">
-    <b>Vehicle Parts Total:</b>
+    <label id="apPartsTotalLabel" for="apPartsTotal">Parts total:</label>
     <input id="apPartsTotal" type="number" step="0.01" min="0" value="0">
     <button class="btn" id="apCopySummaryBtn" type="button">Copy parts summary</button>
-    <button class="btn" id="apUseInQuoteBtn" type="button">Use in Quote (fill price & images)</button>
+    <button class="btn" id="apUseInQuoteBtn" type="button">Use these parts</button>
   </div>
+  </section>
   <!-- ================================================================ -->
 
   <hr />
   <h3>Select Products</h3>
+  <div id="audioSpeakerFilters" hidden>
+    <div class="fitment-filters" role="group" aria-label="Speaker type">
+      <button type="button" data-speaker-type="all" aria-pressed="true" aria-controls="productsList">All types</button>
+      <button type="button" data-speaker-type="splits" aria-pressed="false" aria-controls="productsList">Splits / Component</button>
+      <button type="button" data-speaker-type="coaxial" aria-pressed="false" aria-controls="productsList">Coaxial</button>
+    </div>
+    <label class="audio-size-label" for="audioSpeakerSize">Size
+      <select id="audioSpeakerSize" aria-controls="productsList"><option value="">All sizes</option></select>
+    </label>
+  </div>
+  <div id="audioSubwooferFilters" hidden>
+    <div class="fitment-filters" role="group" aria-label="Subwoofer type">
+      <button type="button" data-sub-type="all" aria-pressed="true" aria-controls="productsList">All subs</button>
+      <button type="button" data-sub-type="under-seat" aria-pressed="false" aria-controls="productsList">Under-seat</button>
+      <button type="button" data-sub-type="other" aria-pressed="false" aria-controls="productsList">Other subs</button>
+    </div>
+  </div>
+  <p id="audioSelectionNotice" role="status" hidden></p>
   <div id="productsList"></div>
 
   <hr />
-  <h3>Select Optional Extras</h3>
-  <div id="extrasList"></div>
+  <div class="extras-heading">
+    <h3 id="extrasTitle">Optional extras</h3>
+    <span id="extrasSelectedCount" role="status" hidden></span>
+  </div>
+  <div id="extrasList" aria-labelledby="extrasTitle">
+    <div id="extrasInline" class="extras-inline"></div>
+    <button id="extrasMoreBtn" type="button" aria-haspopup="dialog" aria-controls="extrasMenu" aria-expanded="false" hidden>
+      <span id="extrasMoreText">More extras</span><span class="extras-chevron" aria-hidden="true"></span>
+    </button>
+  </div>
+  <dialog id="extrasMenu" aria-labelledby="extrasMenuTitle">
+    <div class="extras-menu-head">
+      <strong id="extrasMenuTitle">More optional extras</strong>
+      <button id="extrasMenuClose" type="button" autofocus>Done</button>
+    </div>
+    <div id="extrasMoreList" class="extras-menu-list"></div>
+  </dialog>
 
+  <label class="quote-price-toggle">
+    <input id="showVehiclePartsPricing" type="checkbox" autocomplete="off" />
+    Show Vehicle Parts Pricing in Quote
+  </label>
   <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;">
     <button class="btn" id="generateBtn">Generate Quote</button>
             <button class="btn" id="copyItemsHtmlBtn">📋 Copy Items Only</button>
@@ -227,9 +318,7 @@
     const PRODUCTS_TAB = 'Products';
     const EXTRAS_TAB   = 'Extras';
     const VEHICLE_PARTS_TAB = 'Vehicle Parts';
-    const SHOWCASE_TAB = 'Showcase';
     const OPENINGS_TAB = 'Openings';
-    const OEM_TAB      = 'OEM';
 
     // TDJ price source (A=SKU, C=RRP)
     const PRICE_TAB   = 'TDJ Pricelist';
@@ -239,7 +328,6 @@
     const byId = (id) => document.getElementById(id);
     const money = (n) => '$' + n.toFixed(2);
     const parsePrice = (v) => { const n = parseFloat(v); return isNaN(n) ? 0 : n; };
-    const titleCaseFirst = (s) => (s||'').charAt(0).toUpperCase() + (s||'').slice(1).toLowerCase();
     const normSku = (s) => (s||'').toString().toUpperCase().replace(/[^A-Z0-9]/g,'');
 
     function apMsg(t, ok=true){
@@ -305,54 +393,44 @@
     }
 
     // ========= Data from tabs =========
-    let products = [], extras = [], vehiclePartsList = [], showcaseRows = [], categoryOpenings = {};
-    let oemRows = [];
+    let products = [], extras = [], vehiclePartsList = [], categoryOpenings = {};
     let allCategories = [], selectedCategories = [];
-    let suggestedNow = [];
-    let selectedShowcaseUrls = new Set();
-    let selectedOEMUrl = '';
+    const headUnitStyleNames = Object.freeze({
+      'double-din': 'Double DIN',
+      trapezoid: '9–10″ Trapezoid',
+      receiver: 'Radio Receivers',
+      untagged: 'Other Head Units'
+    });
+    let audioActive = false;
+    let selectedAudioGroup = '';
+    let selectedSpeakerType = 'all';
+    let selectedSpeakerSize = '';
+    let selectedSubwooferType = 'all';
+    let headUnitsActive = false;
+    let selectedHeadUnitFitment = '';
 
     // ========= Aerpro / TDJ state =========
     let priceBySku = {};     // { SKU -> RRP }
     let apLastData = null;
-    let apSelectedSkus = new Set();   // starts empty (unchecked by default)
+    const apPartsByStyle = new Map();
+    function apBasket(style = selectedHeadUnitFitment){
+      if (!apPartsByStyle.has(style)){
+        apPartsByStyle.set(style, {skus: new Set(), totalOverride: null});
+      }
+      return apPartsByStyle.get(style);
+    }
+    function selectedApItems(style){
+      return apItems.filter(part => apBasket(style).skus.has(part.sku));
+    }
+    function apTotalForStyle(style, items = selectedApItems(style)){
+      if (!items.length) return 0;
+      const total = items.reduce((sum, part) => sum + part.adjPrice, 0);
+      return apBasket(style).totalOverride ?? Number(total.toFixed(2));
+    }
     let apItems = [];
     let apVehicleLabel = '';
     let apVehicleImages = [];
     let apFilterText = '';
-
-    // ========= vehicle text parsing =========
-    function extractMakeYear(vehicleInfo){
-      const info = (vehicleInfo||'').trim();
-      let make = ''; let year = null;
-      if(!info) return { make, year };
-      const tokens = info.split(/\s+/);
-      if(tokens.length) make = tokens[0];
-      const yMatch = info.match(/(19|20)\d{2}/);
-      if(yMatch) year = parseInt(yMatch[0], 10);
-      return { make: titleCaseFirst(make), year };
-    }
-    function yearMatches(rangeStr, year){
-      if(year == null) return true;
-      if(!rangeStr || rangeStr.toLowerCase()==='all') return true;
-      const s = rangeStr.trim();
-      if(/^(19|20)\d{2}-(19|20)\d{2}$/.test(s)){ const [a,b] = s.split('-').map(x=>parseInt(x,10)); return year>=a && year<=b; }
-      if(/^\d{4}\+$/.test(s)){ const a = parseInt(s,10); return year>=a; }
-      if(/^Up to \d{4}$/i.test(s)){ const a = parseInt(s.match(/\d{4}/)[0],10); return year<=a; }
-      if(/^\d{4}$/.test(s)){ const a = parseInt(s,10); return year===a; }
-      return true;
-    }
-    function makeMatches(rowMake, vehicleInfo){
-      if(!rowMake || rowMake.toLowerCase()==='all') return true;
-      const hay = (vehicleInfo || '').toLowerCase();
-      const needle = rowMake.trim().toLowerCase();
-      return hay.includes(needle);
-    }
-    function categoryMatches(rowCat, selectedCats){
-      if(!rowCat || rowCat.toLowerCase()==='all') return true;
-      if(!selectedCats || !selectedCats.length) return true;
-      return selectedCats.map(c=>c.toLowerCase()).includes(rowCat.toLowerCase());
-    }
 
     // ===================== Load everything ======================
     async function fetchSheet(tab) {
@@ -393,6 +471,10 @@
         id: ['id', 'product id', 'sku'],
         active: ['active', 'enabled', 'show in app'],
         category: ['category', 'product category'],
+        fitment: ['fitment'],
+        audioType: ['audio type'],
+        speakerSize: ['speaker size'],
+        subwooferType: ['subwoofer type', 'sub type'],
         brand: ['brand', 'manufacturer'],
         model: ['model', 'product', 'product model'],
         description: ['description', 'desc'],
@@ -412,6 +494,67 @@
         if (idx !== -1) return idx;
       }
       return -1;
+    }
+
+    function normalizeHeadUnitFitment(value){
+      switch (normalizeHeaderName(value).replace(/ /g, '')){
+        case '2din':
+        case 'doubledin': return 'double-din';
+        case 'trapezoid':
+        case '910trapezoid':
+        case '910inchtrapezoid': return 'trapezoid';
+        default: return '';
+      }
+    }
+
+    function normalizeAudioType(value){
+      switch (normalizeHeaderName(value).replace(/ /g, '')){
+        case 'split':
+        case 'splits':
+        case 'component':
+        case 'components':
+        case 'splitscomponent':
+        case 'componentspeaker':
+        case 'componentspeakers': return 'splits';
+        case 'coax':
+        case 'coaxial':
+        case 'coaxials':
+        case 'coaxialspeaker':
+        case 'coaxialspeakers': return 'coaxial';
+        case 'speaker':
+        case 'speakers': return 'speaker';
+        case 'amp':
+        case 'amps':
+        case 'amplifier':
+        case 'amplifiers': return 'amplifier';
+        case 'sub':
+        case 'subs':
+        case 'subwoofer':
+        case 'subwoofers':
+        case 'underseatsubwoofer':
+        case 'underseatsubwoofers': return 'subwoofer';
+        default: return '';
+      }
+    }
+
+    function normalizeSubwooferType(value, audioType){
+      const tag = normalizeHeaderName(value).replace(/ /g, '');
+      if (tag === 'underseat' || (!tag && /^underseat(?:subwoofers?|subs?)?$/.test(normalizeHeaderName(audioType).replace(/ /g, '')))){
+        return 'under-seat';
+      }
+      return ['other','othersubs','fullsize','fullsizesubwoofer','subwoofer','subwoofers'].includes(tag) ? 'other' : '';
+    }
+
+    function normalizeSpeakerSize(value){
+      const raw = String(value ?? '').trim();
+      const compact = raw.toLowerCase().replace(/[×✕]/g,'x').replace(/["″“”]/g,'')
+        .replace(/\s+/g,'').replace(/(?:inches|inch|in)$/, '');
+      if (!/^\d+(?:\.\d+)?(?:x\d+(?:\.\d+)?)?$/.test(compact)) return raw;
+      return compact.split('x').map(n => String(Number(n))).join('x');
+    }
+
+    function formatSpeakerSize(size){
+      return /^\d+(?:\.\d+)?(?:x\d+(?:\.\d+)?)?$/.test(size) ? size.replace('x','×') + '″' : size;
     }
 
     function parseProductsRows(rows){
@@ -434,6 +577,10 @@
           checked: false,
           active: true,
           category: idx.category > -1 ? (row[idx.category] || '') : '',
+          fitment: idx.fitment > -1 ? normalizeHeadUnitFitment(row[idx.fitment]) : '',
+          audioType: idx.audioType > -1 ? normalizeAudioType(row[idx.audioType]) : '',
+          speakerSize: idx.speakerSize > -1 ? normalizeSpeakerSize(row[idx.speakerSize]) : '',
+          subwooferType: normalizeSubwooferType(row[idx.subwooferType], row[idx.audioType]),
           brand: idx.brand > -1 ? (row[idx.brand] || '') : '',
           model: idx.model > -1 ? (row[idx.model] || '') : '',
           desc: idx.description > -1 ? (row[idx.description] || '') : '',
@@ -452,16 +599,15 @@
     }
 
     async function loadAllData(){
-      const [prodRows, extrasRows, vehiclePartsRows, showcaseVals, openingsVals, oemVals] = await Promise.all([
+      const [prodRows, extrasRows, vehiclePartsRows, openingsVals] = await Promise.all([
         fetchSheet(PRODUCTS_TAB),
         fetchSheet(EXTRAS_TAB),
         fetchSheet(VEHICLE_PARTS_TAB),
-        fetchSheet(SHOWCASE_TAB),
-        fetchSheet(OPENINGS_TAB),
-        fetchSheet(OEM_TAB)
+        fetchSheet(OPENINGS_TAB)
       ]);
 
       products = parseProductsRows(prodRows);
+      populateSpeakerSizes();
       console.log('Loaded products from tab:', PRODUCTS_TAB, 'count:', products.length);
 
       extras = (extrasRows||[]).slice(1).map((row, idx) => ({
@@ -475,27 +621,10 @@
 
       vehiclePartsList = (vehiclePartsRows||[]).slice(1).map(row => row[0]).filter(Boolean);
 
-      showcaseRows = (showcaseVals||[]).slice(1).map((r, idx) => ({
-        id: 'sc_' + idx,
-        make: (r[0]||'').trim(),
-        yearRange: (r[1]||'').trim(),
-        category: (r[2]||'').trim(),
-        url: (r[3]||'').trim(),
-        label: (r[4]||'').trim()
-      })).filter(r => r.url);
-
       categoryOpenings = {};
       (openingsVals||[]).slice(1).forEach(row => {
         if(row[0] && row[1]) categoryOpenings[row[0].toLowerCase()] = row[1];
       });
-
-      oemRows = (oemVals||[]).slice(1).map((r, idx) => ({
-        id: 'oem_' + idx,
-        make: (r[0]||'').trim(),
-        yearRange: (r[1]||'').trim(),
-        url: (r[2]||'').trim(),
-        label: (r[3]||'').trim()
-      })).filter(r => r.url);
 
       allCategories = Array.from(new Set(products.map(p => p.category))).filter(Boolean);
       selectedCategories = [];
@@ -504,8 +633,6 @@
       renderProductList();
       renderExtrasList();
       renderVehiclePartsOptions();
-      refreshShowcaseSuggestions();
-      refreshOemSuggestions();
 
       // TDJ prices + Aerpro widget
       await fetchTDJPrices();
@@ -516,7 +643,16 @@
           window.jQuery('#aerpro-selector-here').aerproVehicleSelector(function(data){
             apDiag('aerproVehicleSelector() callback fired.');
             apLastData = data || null;
-            apSelectedSkus = new Set();   // reset selection each vehicle pick
+            const hadParts = [...apPartsByStyle.values()].some(basket => basket.skus.size);
+            apPartsByStyle.clear();
+            apFilterText = '';
+            byId('apFilter').value = '';
+            byId('headUnitVehicleNotice').hidden = !hadParts;
+            if (hadParts){
+              lastItemsOnlyHtml = '';
+              renderLastQuote = null;
+              byId('quotePreview').textContent = '';
+            }
             renderApVehicle(data?.vehicle);
             renderApProducts();
           });
@@ -532,7 +668,23 @@
     function renderCategoryButtons(){
       const bar = byId('categoryButtons');
       bar.innerHTML = '';
+      let headUnitsButtonAdded = false;
+      let audioButtonAdded = false;
       allCategories.forEach(cat => {
+        if (isHeadUnitCategory(cat)){
+          if (!headUnitsButtonAdded){
+            bar.innerHTML += `<button type="button" class="category-toggle head-unit-category ${headUnitsActive ? 'active' : ''}" aria-pressed="${headUnitsActive}" aria-controls="headUnitFitmentFilters" onclick="toggleHeadUnits()">Head Units</button>`;
+            headUnitsButtonAdded = true;
+          }
+          return;
+        }
+        if (isAudioCategory(cat)){
+          if (!audioButtonAdded){
+            bar.innerHTML += `<button type="button" class="category-toggle audio-category ${audioActive ? 'active' : ''}" aria-pressed="${audioActive}" aria-controls="audioGroupFilters" onclick="toggleAudio()">Audio</button>`;
+            audioButtonAdded = true;
+          }
+          return;
+        }
         const active = selectedCategories.includes(cat) ? 'active' : '';
         bar.innerHTML += `<span class="category-toggle ${active}" onclick="toggleCategory('${cat.replace(/'/g,"\\'")}')">${cat}</span>`;
       });
@@ -543,7 +695,6 @@
       renderCategoryButtons();
       renderProductList();
       renderExtrasList();
-      refreshShowcaseSuggestions();
     }
 
     // ===================== Products & Extras ======================
@@ -553,12 +704,173 @@
       return hay.includes(q.toLowerCase());
     }
 
+    function isHeadUnitCategory(category){
+      const key = category.trim().toLowerCase();
+      return key === 'indash av' || key === 'radio receivers';
+    }
+
+    function headUnitStyle(product){
+      const category = product.category.trim().toLowerCase();
+      if (category === 'radio receivers') return 'receiver';
+      if (category === 'indash av') return product.fitment || 'untagged';
+      return '';
+    }
+
+    window.toggleHeadUnits = () => {
+      headUnitsActive = !headUnitsActive;
+      renderCategoryButtons();
+      renderProductList();
+      if (headUnitsActive && selectedHeadUnitFitment) renderApProducts();
+    };
+
+    function renderHeadUnitWorkspace(){
+      byId('headUnitFitmentFilters').hidden = !headUnitsActive;
+      byId('headUnitChooseStyle').hidden = !headUnitsActive || !!selectedHeadUnitFitment;
+      byId('headUnitPartsPanel').hidden = !headUnitsActive || !selectedHeadUnitFitment;
+      if (selectedHeadUnitFitment){
+        const style = headUnitStyleNames[selectedHeadUnitFitment];
+        byId('headUnitPartsHeading').textContent = 'Aerpro / TDJ Parts · ' + style;
+        byId('apPartsTotalLabel').textContent = style + ' parts total:';
+      }
+      updateHeadUnitStyleTabs();
+    }
+
+    function updateHeadUnitStyleTabs(){
+      byId('headUnitFitmentFilters').querySelectorAll('button[data-fitment]').forEach(button => {
+        const style = button.dataset.fitment;
+        button.hidden = style === 'untagged' && !products.some(p => headUnitStyle(p) === style);
+        button.setAttribute('aria-pressed', String(style === selectedHeadUnitFitment));
+        const count = apBasket(style).skus.size;
+        const badge = button.querySelector('.fitment-count');
+        badge.textContent = count ? `${count} ${count === 1 ? 'part' : 'parts'}` : '';
+        badge.hidden = !count;
+      });
+    }
+
+    byId('headUnitFitmentFilters').querySelectorAll('button[data-fitment]').forEach(button => {
+      button.addEventListener('click', () => {
+        if (!headUnitsActive || button.hidden) return;
+        selectedHeadUnitFitment = button.dataset.fitment;
+        apFilterText = '';
+        byId('apFilter').value = '';
+        renderProductList();
+        renderApProducts();
+      });
+    });
+
+    function isAudioCategory(category){
+      return ['speakers','audio'].includes(category.trim().toLowerCase());
+    }
+
+    function audioGroupFor(product){
+      if (!isAudioCategory(product.category)) return '';
+      if (product.audioType === 'amplifier') return 'amplifiers';
+      if (product.audioType === 'subwoofer') return 'subwoofers';
+      if (['splits','coaxial','speaker'].includes(product.audioType) ||
+          product.category.trim().toLowerCase() === 'speakers') return 'speakers';
+      return 'other';
+    }
+
+    function populateSpeakerSizes(){
+      const sizes = new Set(products.filter(p => audioGroupFor(p) === 'speakers').map(p => p.speakerSize).filter(Boolean));
+      byId('audioSpeakerSize').replaceChildren(new Option('All sizes',''), ...[...sizes]
+        .sort((a,b) => a.localeCompare(b, undefined, {numeric:true}))
+        .map(size => new Option(formatSpeakerSize(size),size)));
+    }
+
+    function matchesAudioView(product, group = audioGroupFor(product)){
+      if (!audioActive || group !== selectedAudioGroup) return false;
+      if (group === 'speakers'){
+        return (selectedSpeakerType === 'all' || product.audioType === selectedSpeakerType) &&
+          (!selectedSpeakerSize || product.speakerSize === selectedSpeakerSize);
+      }
+      if (group === 'subwoofers'){
+        return selectedSubwooferType === 'all' || product.subwooferType === selectedSubwooferType;
+      }
+      return true;
+    }
+
+    function renderAudioSelections(){
+      const audioSelected = products.filter(p => p.checked && audioGroupFor(p));
+      const hiddenCount = audioSelected.filter(p => !matchesAudioView(p)).length;
+      const notice = byId('audioSelectionNotice');
+      notice.hidden = !audioActive || !hiddenCount;
+      notice.textContent = notice.hidden ? '' : hiddenCount === 1 ?
+        '1 selection is outside this view and will stay in the quote.' :
+        `${hiddenCount} selections are outside this view and will stay in the quote.`;
+      byId('audioGroupFilters').querySelectorAll('button[data-audio-group]').forEach(button => {
+        const count = audioSelected.filter(p => audioGroupFor(p) === button.dataset.audioGroup).length;
+        const badge = button.querySelector('.fitment-count');
+        badge.textContent = count ? `${count} selected` : '';
+        badge.hidden = !count;
+      });
+    }
+
+    function renderAudioWorkspace(){
+      byId('audioGroupFilters').hidden = !audioActive;
+      byId('audioSpeakerFilters').hidden = !audioActive || selectedAudioGroup !== 'speakers';
+      byId('audioSubwooferFilters').hidden = !audioActive || selectedAudioGroup !== 'subwoofers';
+      byId('audioGroupFilters').querySelectorAll('button[data-audio-group]').forEach(button => {
+        const group = button.dataset.audioGroup;
+        button.hidden = group === 'other' && !products.some(p => audioGroupFor(p) === 'other');
+        button.setAttribute('aria-pressed', String(group === selectedAudioGroup));
+      });
+      byId('audioSpeakerFilters').querySelectorAll('button[data-speaker-type]').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.speakerType === selectedSpeakerType));
+      });
+      byId('audioSubwooferFilters').querySelectorAll('button[data-sub-type]').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.subType === selectedSubwooferType));
+      });
+      renderAudioSelections();
+    }
+
+    window.toggleAudio = () => {
+      audioActive = !audioActive;
+      renderCategoryButtons();
+      renderProductList();
+    };
+    byId('audioGroupFilters').querySelectorAll('button[data-audio-group]').forEach(button => {
+      button.addEventListener('click', () => {
+        selectedAudioGroup = button.dataset.audioGroup;
+        renderProductList();
+      });
+    });
+    byId('audioSpeakerFilters').querySelectorAll('button[data-speaker-type]').forEach(button => {
+      button.addEventListener('click', () => {
+        selectedSpeakerType = button.dataset.speakerType;
+        renderProductList();
+      });
+    });
+    byId('audioSpeakerSize').addEventListener('change', event => {
+      selectedSpeakerSize = event.target.value;
+      renderProductList();
+    });
+    byId('audioSubwooferFilters').querySelectorAll('button[data-sub-type]').forEach(button => {
+      button.addEventListener('click', () => {
+        selectedSubwooferType = button.dataset.subType;
+        renderProductList();
+      });
+    });
+
     function renderProductList(){
+      renderHeadUnitWorkspace();
+      renderAudioWorkspace();
       const div = byId('productsList');
       const query = byId('productSearch').value.trim();
       div.innerHTML = '';
-      let filtered = selectedCategories.length ? products.filter(p => selectedCategories.includes(p.category)) : [];
-      if(!selectedCategories.length){
+      let filtered = products.filter(p => {
+        const style = headUnitStyle(p);
+        if (style) return headUnitsActive && style === selectedHeadUnitFitment;
+        const group = audioGroupFor(p);
+        if (group) return matchesAudioView(p, group);
+        return selectedCategories.includes(p.category);
+      });
+      if (!selectedCategories.length && !(headUnitsActive && selectedHeadUnitFitment) &&
+          !(audioActive && selectedAudioGroup)){
+        if (audioActive){
+          div.textContent = 'Choose an Audio group above to see its products.';
+          return;
+        }
         div.innerHTML = `<div style="border:2px dashed #ccc;border-radius:8px;padding:20px;text-align:center;color:#666;background:#f9f9fb;font-size:1.1em;">📂 No Products Displayed<br><span style="font-size:0.9em;">👉 Select a category above to view products.</span></div>`;
         return;
       }
@@ -592,7 +904,14 @@
       });
     }
     byId('productSearch').addEventListener('input', renderProductList);
-    window.toggleProductById = id => { const p=products.find(x=>x.id===id); if(p){ p.checked=!p.checked; renderExtrasList(); refreshShowcaseSuggestions(); } }
+    window.toggleProductById = id => {
+      const p = products.find(x => x.id === id);
+      if (p){
+        p.checked = !p.checked;
+        renderAudioSelections();
+        renderExtrasList();
+      }
+    };
     window.toggleRecommendedById = (id, checked) => {
       const p=products.find(x=>x.id===id);
       if(!p) return;
@@ -612,97 +931,145 @@
     window.editProductKeyFeatById=(id,v)=>{const p=products.find(x=>x.id===id); if(p) p.keyFeat=v;}
     window.editProductUrlById=(id,v)=>{const p=products.find(x=>x.id===id); if(p) p.productUrl=(v||'').trim();}
 
-    function renderExtrasList(){
-      const div = byId('extrasList');
-      div.innerHTML = '';
-      const selCats = products.filter(p=>p.checked).map(p=>p.category.toLowerCase());
-      if(!selCats.length){ div.innerHTML = '<div style="color:#666;">(Select a product to see extras.)</div>'; return; }
-      const filtered = extras.filter(ex=>ex.category && selCats.includes(ex.category.toLowerCase()));
-      if(!filtered.length){ div.innerHTML = '<div style="color:#666;">No optional extras available.</div>'; return; }
-      filtered.forEach(ex=>{
-        div.innerHTML += `<div class="extra flex" data-id="${ex.id}">
-          <input type="checkbox" onchange="toggleExtraById('${ex.id}')" ${ex.checked?'checked':''}/>
-          <div class="col" style="min-width:90px;">${ex.imgUrl?`<img src="${ex.imgUrl}" class="extra-thumb"/>`:''}</div>
-          <div class="col" style="flex:2;">
-            <b>${ex.name}</b>
-            <div><label>Extra Price:</label><input type="number" min="0" step="0.01" value="${ex.price}" onchange="editExtraPriceById('${ex.id}', this.value)"/></div>
-          </div>
-        </div>`;
+    const EXTRAS_VISIBLE = 2;
+    let visibleQuoteExtras = [];
+
+    function refreshExtraSelectionCount(){
+      const count = byId('extrasSelectedCount');
+      count.hidden = !visibleQuoteExtras.length;
+      count.textContent = visibleQuoteExtras.filter(ex=>ex.checked).length + ' selected';
+      const hidden = visibleQuoteExtras.slice(EXTRAS_VISIBLE);
+      const selected = hidden.filter(ex=>ex.checked).length;
+      byId('extrasMoreText').textContent = selected
+        ? `More extras (${hidden.length} · ${selected} selected)`
+        : `More extras (${hidden.length})`;
+    }
+
+    function createExtrasRow(ex){
+      const title = String(ex.name || '').trim() || 'Unnamed extra';
+      const row = document.createElement('div');
+      row.className = 'extra extras-row' + (ex.checked ? ' is-selected' : '');
+      row.dataset.id = ex.id;
+      const label = document.createElement('label');
+      label.className = 'extras-pick';
+      const check = document.createElement('input');
+      check.type = 'checkbox';
+      check.checked = ex.checked;
+      check.addEventListener('change', () => {
+        ex.checked = check.checked;
+        row.classList.toggle('is-selected',ex.checked);
+        refreshExtraSelectionCount();
       });
-    }
-    window.toggleExtraById=id=>{const e=extras.find(x=>x.id===id); if(e) e.checked=!e.checked;}
-    window.editExtraPriceById=(id,v)=>{const e=extras.find(x=>x.id===id); if(e) e.price=parsePrice(v);}
-
-    // ===================== Showcase & OEM suggestions ======================
-    function getSelectedProductCategories(){ return products.filter(p => p.checked).map(p => p.category); }
-
-    function refreshShowcaseSuggestions(){
-      const vehicleStr = byId('vehicleInfo').value;
-      const { make, year } = extractMakeYear(vehicleStr);
-      const context = [];
-      if(make) context.push(make);
-      if(year) context.push(String(year));
-      byId('showcaseContext').textContent = context.length ? `Matched for: ${context.join(' · ')}` : '';
-
-      const selectedCats = getSelectedProductCategories();
-      const hasCatFilter = selectedCats.length > 0;
-      byId('showcaseFilters').style.display = hasCatFilter ? 'block' : 'none';
-      if(hasCatFilter){ byId('showcaseFilters').textContent = `Filtering by product categories: ${selectedCats.join(', ')}`; }
-
-      suggestedNow = showcaseRows.filter(r =>
-        makeMatches(r.make, vehicleStr) && yearMatches(r.yearRange, year) && categoryMatches(r.category, selectedCats)
-      );
-      if(!suggestedNow.length){
-        suggestedNow = showcaseRows.filter(r => makeMatches(r.make, vehicleStr) && yearMatches(r.yearRange, year));
+      const thumb = document.createElement('span');
+      if(ex.imgUrl){
+        const img = document.createElement('img');
+        img.className = 'extra-thumb';
+        img.alt = '';
+        img.loading = 'lazy';
+        img.addEventListener('error', () => img.remove(),{once:true});
+        img.src = ex.imgUrl;
+        thumb.append(img);
       }
-      if(!suggestedNow.length){
-        suggestedNow = showcaseRows.filter(r => (r.make||'').toLowerCase()==='all');
-      }
-      renderSuggestedShowcase();
+      const name = document.createElement('span');
+      name.className = 'extras-pick-name';
+      name.textContent = title;
+      label.append(check,thumb,name);
+      const priceLabel = document.createElement('label');
+      priceLabel.className = 'extras-currency';
+      const currency = document.createElement('span');
+      currency.textContent = '$';
+      currency.setAttribute('aria-hidden','true');
+      const price = document.createElement('input');
+      price.type = 'number';
+      price.min = '0';
+      price.step = '0.01';
+      price.inputMode = 'decimal';
+      price.value = ex.price;
+      price.setAttribute('aria-label','Extra price for ' + title);
+      price.addEventListener('change', () => editExtraPriceById(ex.id, price.value));
+      priceLabel.append(currency,price);
+      row.append(label,priceLabel);
+      return row;
     }
 
-    function renderSuggestedShowcase(){
-      const wrap = byId('suggestedShowcase');
-      wrap.innerHTML = '';
-      if(!suggestedNow.length){
-        wrap.innerHTML = '<div class="muted">No suggestions found. Add manual URLs above.</div>';
+    function renderExtrasList(){
+      const inline = byId('extrasInline');
+      const more = byId('extrasMoreList');
+      const cats = new Set(products.filter(p=>p.checked).map(p=>p.category.toLowerCase()));
+      visibleQuoteExtras = extras.filter(ex=>ex.category && cats.has(ex.category.toLowerCase()));
+      byId('extrasMoreBtn').hidden = visibleQuoteExtras.length <= EXTRAS_VISIBLE;
+      inline.replaceChildren();
+      more.replaceChildren();
+      refreshExtraSelectionCount();
+      if(!visibleQuoteExtras.length){
+        const message = document.createElement('div');
+        message.style.color = '#666';
+        message.textContent = cats.size ? 'No optional extras available.' : 'Select a product to see extras.';
+        inline.append(message);
         return;
       }
-      suggestedNow.forEach(row => {
-        const checked = selectedShowcaseUrls.has(row.url) ? 'checked' : '';
-        wrap.innerHTML += `
-          <div class="card">
-            <img src="${row.url}" alt="Showcase" />
-            <div style="margin-top:6px; text-align:center;">
-              ${row.label ? `<div class="muted">${row.label}</div>` : ''}
-              <div class="muted">${row.make || 'All'} • ${(row.yearRange||'All')}</div>
-              ${row.category ? `<div class="pill" style="margin-top:4px;">${row.category}</div>` : ''}
-            </div>
-            <label style="margin-top:6px; font-size:13px;">
-              <input type="checkbox" class="showcaseCheckbox" data-url="${row.url}" ${checked} /> Include
-            </label>
-          </div>`;
-      });
-      Array.from(document.querySelectorAll('.showcaseCheckbox')).forEach(cb => {
-        cb.addEventListener('change', (e) => {
-          const url = e.target.getAttribute('data-url');
-          if(e.target.checked){ selectedShowcaseUrls.add(url); } else { selectedShowcaseUrls.delete(url); }
-        });
+      visibleQuoteExtras.forEach((ex,index) => {
+        (index < EXTRAS_VISIBLE ? inline : more).append(createExtrasRow(ex));
       });
     }
+    window.editExtraPriceById=(id,v)=>{const e=extras.find(x=>x.id===id); if(e) e.price=parsePrice(v);}
 
-    function refreshOemSuggestions(){
-      const vehicleStr = byId('vehicleInfo').value;
-      const { year } = extractMakeYear(vehicleStr);
-      const candidates = oemRows.filter(r => makeMatches(r.make, vehicleStr) && yearMatches(r.yearRange, year));
-      const list = candidates.length ? candidates : oemRows.filter(r => (r.make||'').toLowerCase()==='all');
-      renderOem(list);
-
-      const ctxBits = [];
-      if (vehicleStr) ctxBits.push(vehicleStr);
-      if (year) ctxBits.push(String(year));
-      byId('oemContext').textContent = ctxBits.length ? `Matched for: ${ctxBits.join(' · ')}` : '';
+    function placeExtrasMenu(){
+      const menu = byId('extrasMenu');
+      if(!menu.hasAttribute('open')) return;
+      const anchor = byId('extrasMoreBtn').getBoundingClientRect();
+      const section = byId('extrasList').getBoundingClientRect();
+      const view = window.visualViewport;
+      const l = view?.offsetLeft || 0;
+      const t = view?.offsetTop || 0;
+      const w = view?.width || document.documentElement.clientWidth;
+      const h = view?.height || window.innerHeight;
+      const width = Math.min(section.width, w - 16);
+      menu.style.width = width + 'px';
+      menu.style.left = Math.max(l+8,Math.min(section.left,l+w-width-8)) + 'px';
+      const above = anchor.top - t - 14;
+      const below = t + h - anchor.bottom - 14;
+      const cap = Math.min(340, h - 16);
+      menu.style.maxHeight = cap + 'px';
+      const desired = menu.offsetHeight;
+      const down = below >= desired || below >= above;
+      const room = down ? below : above;
+      const nearAnchor = room >= Math.min(desired,165);
+      if(nearAnchor) menu.style.maxHeight = Math.min(cap,room) + 'px';
+      const height = menu.offsetHeight;
+      const nextTop = nearAnchor ? (down ? anchor.bottom + 6 : anchor.top - height - 6)
+                                 : t + (h - height)/2;
+      menu.style.top = Math.max(t+8,Math.min(nextTop,t+h-height-8)) + 'px';
     }
+
+    function closeExtrasMenu(){
+      const menu = byId('extrasMenu');
+      if(!menu.hasAttribute('open')) return;
+      if(menu.contains(document.activeElement)) document.activeElement.blur();
+      if(typeof menu.close === 'function') menu.close(); else menu.removeAttribute('open');
+      const button = byId('extrasMoreBtn');
+      button.setAttribute('aria-expanded','false');
+      button.focus({preventScroll:true});
+    }
+
+    byId('extrasMoreBtn').addEventListener('click', () => {
+      const menu = byId('extrasMenu');
+      if(menu.hasAttribute('open')) { closeExtrasMenu(); return; }
+      if(typeof menu.showModal === 'function') menu.showModal();
+      else { menu.setAttribute('open',''); byId('extrasMenuClose').focus({preventScroll:true}); }
+      byId('extrasMoreBtn').setAttribute('aria-expanded','true');
+      placeExtrasMenu();
+    });
+    byId('extrasMenuClose').addEventListener('click',closeExtrasMenu);
+    byId('extrasMenu').addEventListener('cancel', event=>{ event.preventDefault(); closeExtrasMenu(); });
+    byId('extrasMenu').addEventListener('click', event=>{
+      if(event.target !== byId('extrasMenu')) return;
+      const r = event.currentTarget.getBoundingClientRect();
+      if(event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) closeExtrasMenu();
+    });
+    window.addEventListener('resize',placeExtrasMenu);
+    window.visualViewport?.addEventListener('resize',placeExtrasMenu);
+    window.visualViewport?.addEventListener('scroll',placeExtrasMenu);
 
     // ===================== Vehicle-Specific Parts (legacy UI removed) =====================
     // Older versions of the quoter had a manual vehicle-parts list + price field.
@@ -711,41 +1078,6 @@
     function renderVehiclePartsOptions(){
       // Intentionally blank
     }
-
-    function renderOem(list){
-      const wrap = byId('oemSuggested');
-      wrap.innerHTML = '';
-      if(!list.length){
-        wrap.innerHTML = '<div class="muted">No OEM suggestions found. Paste a manual URL above if you like.</div>';
-        return;
-      }
-      list.forEach(row => {
-        const checked = (selectedOEMUrl === row.url) ? 'checked' : '';
-        wrap.innerHTML += `
-          <div class="card">
-            <img src="${row.url}" alt="OEM Radio" />
-            <div style="margin-top:6px; text-align:center;">
-              ${row.label ? `<div class="muted">${row.label}</div>` : ''}
-              <div class="muted">${row.make || 'All'} • ${row.yearRange || 'All'}</div>
-            </div>
-            <label style="margin-top:6px; font-size:13px;">
-              <input type="radio" name="oemPick" data-url="${row.url}" ${checked}/> Use this OEM image
-            </label>
-          </div>`;
-      });
-      Array.from(document.querySelectorAll('input[name="oemPick"]')).forEach(rb=>{
-        rb.addEventListener('change', e => {
-          selectedOEMUrl = e.target.getAttribute('data-url') || '';
-        });
-      });
-    }
-
-    byId('vehicleInfo').addEventListener('input', () => {
-      refreshShowcaseSuggestions();
-      refreshOemSuggestions();
-    });
-    byId('clearShowcaseSel').addEventListener('click', () => { selectedShowcaseUrls.clear(); renderSuggestedShowcase(); });
-    byId('selectAllShowcase').addEventListener('click', () => { suggestedNow.forEach(r => selectedShowcaseUrls.add(r.url)); renderSuggestedShowcase(); });
 
     // ===================== Aerpro + TDJ integration ======================
     function getImageUrl(p) {
@@ -820,13 +1152,17 @@
       byId('apTotalBar').style.display = 'none';
       byId('apPartsTotal').value = 0;
 
-      if (!apLastData || !apLastData.vehicle) return;
-      const allProducts = Array.isArray(apLastData.vehicle.products) ? apLastData.vehicle.products : [];
-
       apItems = [];
+      if (!apLastData?.vehicle){
+        updateHeadUnitStyleTabs();
+        return;
+      }
+      const allProducts = Array.isArray(apLastData.vehicle.products) ? apLastData.vehicle.products : [];
+      const seenSkus = new Set();
       allProducts.forEach(p => {
         const sku = normSku(p.sku);
-        if (!sku || priceBySku[sku] == null) return;
+        if (!sku || priceBySku[sku] == null || seenSkus.has(sku)) return;
+        seenSkus.add(sku);
         const base = priceBySku[sku];
         const item = {
           sku,
@@ -836,10 +1172,6 @@
           img: getImageUrl(p),
           url: p.url || ''
         };
-        if (apFilterText){
-          const hay = `${item.sku} ${item.title}`.toLowerCase();
-          if (!hay.includes(apFilterText.toLowerCase())) return;
-        }
         apItems.push(item);
       });
 
@@ -851,8 +1183,12 @@
         apMsg('Matched ' + apItems.length + ' Aerpro item(s) to TDJ.');
       }
 
-      apItems.forEach(i => {
-        const checked = apSelectedSkus.has(i.sku) ? 'checked' : '';
+      if (!selectedHeadUnitFitment) return;
+      const basket = apBasket();
+      const visibleParts = visibleApItems();
+      if (!visibleParts.length) grid.textContent = 'No parts match this search.';
+      visibleParts.forEach(i => {
+        const checked = basket.skus.has(i.sku) ? 'checked' : '';
         const card = document.createElement('div'); card.className = 'ap-card';
         card.innerHTML = `
           <img class="ap-thumb" loading="lazy" src="${i.img}" alt="${i.title}">
@@ -868,7 +1204,8 @@
       grid.querySelectorAll('input[type="checkbox"][data-sku]').forEach(cb=>{
         cb.addEventListener('change', e=>{
           const sku = e.target.getAttribute('data-sku');
-          if (e.target.checked) apSelectedSkus.add(sku); else apSelectedSkus.delete(sku);
+          if (e.target.checked) basket.skus.add(sku); else basket.skus.delete(sku);
+          basket.totalOverride = null;
           apRecalcTotal();
         });
       });
@@ -882,113 +1219,213 @@
       }
     }
 
+    function visibleApItems(){
+      const query = apFilterText.toLowerCase();
+      return apItems.filter(part => (`${part.sku} ${part.title}`).toLowerCase().includes(query));
+    }
+
     function apRecalcTotal(){
-      const total = apItems.filter(i => apSelectedSkus.has(i.sku)).reduce((t,i)=>t+i.adjPrice, 0);
-      byId('apPartsTotal').value = total.toFixed(2);
+      byId('apPartsTotal').value = apTotalForStyle(selectedHeadUnitFitment).toFixed(2);
+      updateHeadUnitStyleTabs();
     }
 
     function initAerproControls(){
       byId('apCopySummaryBtn').addEventListener('click', () => {
-        const total = parseFloat(byId('apPartsTotal').value || '0');
-        const chosen = apItems.filter(i => apSelectedSkus.has(i.sku));
+        const total = apTotalForStyle(selectedHeadUnitFitment);
+        const chosen = selectedApItems(selectedHeadUnitFitment);
         const lines = chosen.map(i => `${i.sku} — ${i.title} — ${money(i.adjPrice)}`).join('\n');
         const text = `Vehicle-Specific Parts (Aerpro/TDJ)
 Vehicle: ${apVehicleLabel}
+Style: ${headUnitStyleNames[selectedHeadUnitFitment]}
 ${lines}
 Total: ${money(total)}`;
         navigator.clipboard.writeText(text).then(()=>alert('Parts summary copied!'));
       });
       byId('apUseInQuoteBtn').addEventListener('click', () => {
-        const total = parseFloat(byId('apPartsTotal').value || '0');
-        byId('vehiclePartsPrice').value = total.toFixed(2);
         byId('useAerproInQuote').checked = true;
-        alert('Parts total filled and Aerpro parts will be used in the quote.');
+        alert('Checked parts will be used for ' + headUnitStyleNames[selectedHeadUnitFitment] + '.');
       });
 
       byId('apSelectAllBtn').addEventListener('click', () => {
-        apItems.forEach(i => apSelectedSkus.add(i.sku));
-        apRecalcTotal(); renderApProducts();
+        const basket = apBasket();
+        visibleApItems().forEach(i => basket.skus.add(i.sku));
+        basket.totalOverride = null;
+        renderApProducts();
       });
       byId('apSelectNoneBtn').addEventListener('click', () => {
-        apSelectedSkus = new Set();
-        apRecalcTotal(); renderApProducts();
+        const basket = apBasket();
+        basket.skus.clear();
+        basket.totalOverride = null;
+        renderApProducts();
       });
       byId('apFilter').addEventListener('input', (e) => {
         apFilterText = e.target.value.trim();
         renderApProducts();
       });
 
-      document.querySelectorAll('input[name="gstmode"]').forEach(r =>
-        r.addEventListener('change', () => { apItems.forEach(i=>i.adjPrice = withGSTandMargin(i.baseRRP)); renderApProducts(); })
-      );
-      byId('marginPct').addEventListener('input', () => { apItems.forEach(i=>i.adjPrice = withGSTandMargin(i.baseRRP)); apRecalcTotal(); renderApProducts(); });
+      byId('apPartsTotal').addEventListener('input', e => {
+        const value = e.target.valueAsNumber;
+        apBasket().totalOverride = Number.isFinite(value) && value >= 0 ? Number(value.toFixed(2)) : null;
+      });
+      const resetAdjustedPrices = () => {
+        apPartsByStyle.forEach(basket => { basket.totalOverride = null; });
+        renderApProducts();
+      };
+      document.querySelectorAll('input[name="gstmode"]').forEach(r => r.addEventListener('change', resetAdjustedPrices));
+      byId('marginPct').addEventListener('input', resetAdjustedPrices);
     }
 
-        // Stores a paste-ready HTML fragment containing only parts + products (no intro/outro/service/showcase)
+        // Stores a paste-ready HTML fragment containing only parts + products (no intro/outro/service info)
     let lastItemsOnlyHtml = '';
+    let renderLastQuote = null;
 
 // ===================== QUOTE BUILD ======================
     byId('generateBtn').addEventListener('click', generateQuote);
+    byId('showVehiclePartsPricing').addEventListener('change', () => renderLastQuote?.());
     byId('copyHtmlBtn').addEventListener('click', copyQuoteHtml);
     byId('copyItemsHtmlBtn').addEventListener('click', copyItemsOnlyHtml);
 byId('apFilter')?.addEventListener('input', ()=>{});
+
+    function buildVehiclePartsQuote(chosen, total, vehicleLabel, showPricing){
+      if (!chosen.length) return '';
+      // Email-safe 2-column table layout (best compatibility with iOS Mail paste):
+      // - Always renders 2 items per row on desktop and mobile
+      // - Uses only tables + inline styles (no grid/flex/classes)
+      let rowsHtml = '';
+      for (let idx = 0; idx < chosen.length; idx += 2) {
+        const a = chosen[idx];
+        const b = chosen[idx + 1];
+
+        const cell = (i) => {
+          if (!i) return `<td width="50%" style="padding:6px; vertical-align:top;"></td>`;
+          return `
+            <td width="50%" style="padding:6px; vertical-align:top;">
+              <table width="100%" cellpadding="0" cellspacing="0" border="0"
+                style="border:1px solid #ddd; border-radius:8px; background:#fff; border-collapse:separate;">
+                <tr>
+                  <td style="padding:8px; vertical-align:middle; width:84px;">
+                    ${i.img ? `<img src="${i.img}" alt="${(i.title||'').replace(/"/g,'&quot;')}"
+                      style="width:74px; height:74px; object-fit:contain; border-radius:6px; display:block;" />` : ``}
+                  </td>
+                  <td style="padding:8px; vertical-align:middle; font-family:Arial,sans-serif;">
+                    <div style="font-size:13px; font-weight:bold; margin-bottom:4px; color:#111;">${i.title}</div>
+                    <div style="font-size:12px; color:#374151; margin-bottom:2px;">SKU: ${i.sku}</div>
+                    ${showPricing ? `<div style="font-size:12px; color:#111; font-weight:bold;">${money(i.adjPrice)}</div>` : ''}
+                  </td>
+                </tr>
+              </table>
+            </td>
+          `;
+        };
+
+        rowsHtml += `<tr>${cell(a)}${cell(b)}</tr>`;
+      }
+
+      return `
+        <div style="margin:14px 0 22px; padding:12px; border:1px solid #e5e7eb; border-radius:10px; background:#fff; font-family:Arial,sans-serif;">
+          <p style="margin:0 0 10px 0; font-weight:bold;">Vehicle-specific conversion parts ${vehicleLabel ? `for ${vehicleLabel}` : ''}</p>
+
+          <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+            ${rowsHtml}
+          </table>
+
+          ${showPricing ? `<div style="margin-top:6px; font-weight:bold; font-size:14px;">Parts subtotal: ${money(total)}</div>` : ''}
+        </div>
+      `;
+    }
+
+    function quoteSectionFor(item, style){
+      if (style) return {key: 'head-units', label: 'Head Unit'};
+      const audioGroup = audioGroupFor(item);
+      if (audioGroup){
+        const labels = {speakers: 'Speaker', amplifiers: 'Amplifier', subwoofers: 'Subwoofer', other: 'Other Audio'};
+        return {key: 'audio:' + audioGroup, label: labels[audioGroup]};
+      }
+      const category = item.category?.trim() || 'Product';
+      const key = normalizeHeaderName(category);
+      const labels = new Map([
+        ['dash cameras blackvue', 'BlackVue Dash Camera'],
+        ['dash cameras roadvue', 'RoadVue Dash Camera'],
+        ['dash cameras', 'Dash Camera'],
+        ['camera kits', 'Camera Kit'],
+        ['installation', 'Installation'],
+        ['integration', 'Integration'],
+        ['uhf', 'UHF Radio']
+      ]);
+      return {key: 'category:' + key, label: labels.get(key) || category};
+    }
+
+    function quoteSectionHeading(label, count){
+      const text = label.replace(/[&<>]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;'})[ch]);
+      return `<h2 style="font-family:Arial,sans-serif;font-size:20px;line-height:1.25;margin:22px 0 12px;padding:10px 12px;color:#49285a;background-color:#f5edfa;border-left:4px solid #9b59b6;">${text} ${count === 1 ? 'Option' : 'Options'}</h2>`;
+    }
 
     function generateQuote(){
       const customerName = byId('customerName').value || 'Customer';
       const vehicleInfo = byId('vehicleInfo').value || '';
       const customerEmail = byId('customerEmail').value || '';
       const inquiryReason = byId('inquiryReason').value || '';
-      const manualShowcase = byId('showcaseImages').value;
-      const vehiclePartsPrice = parsePrice(byId('vehiclePartsPrice').value);
       const showKeyFeatures = byId('showKeyFeatures').checked;
       const useAerpro = byId('useAerproInQuote').checked;
 
-      const oemManual = byId('oemRadioManual').value.trim();
-      const oemUrl = selectedOEMUrl || oemManual;
+      const oemUrl = byId('oemRadioManual').value.trim();
 
 
       const selected = products.filter(p => p.checked);
       if(!selected.length){ alert('No products selected.'); return; }
 
-      let apSelectedItems = [];
-      let apPartsTotalUsed = 0;
-      let apSKUsUsed = [];
-      if (useAerpro && apItems.length){
-        apSelectedItems = apItems.filter(i => apSelectedSkus.has(i.sku));
-        apPartsTotalUsed = parseFloat(byId('apPartsTotal').value || '0');
-        apSKUsUsed = apSelectedItems.map(i => i.sku);
-      }
+      const headUnits = selected.filter(headUnitStyle);
+      const sortedHeadUnits = Object.keys(headUnitStyleNames).flatMap(
+        style => headUnits.filter(item => headUnitStyle(item) === style)
+      );
+      const firstHeadIdx = selected.findIndex(headUnitStyle);
+      const quoteItems = selected.flatMap((item, idx) => {
+        if (!headUnitStyle(item)) return [item];
+        return idx === firstHeadIdx ? sortedHeadUnits : [];
+      });
 
-      let productHtml = '';
+      const groups = new Map();
+      const sections = new Map();
+      const showSectionHeadings = selected.length > 1;
       const optionCountByCategory = {};
+      let headUnitOptionCount = 0;
 
-      selected.forEach(item => {
+      quoteItems.forEach(item => {
+        const style = headUnitStyle(item);
+        const {key:sectionKey, label} = quoteSectionFor(item, style);
+        if (!sections.has(sectionKey)) sections.set(sectionKey, {label, optionCount: 0, blocks: []});
+        const section = sections.get(sectionKey);
+        section.optionCount++;
         const categoryKey = (item.category || 'Other').toLowerCase();
-        optionCountByCategory[categoryKey] = (optionCountByCategory[categoryKey] || 0) + 1;
-        const optionNumber = optionCountByCategory[categoryKey];
+        if (!style) optionCountByCategory[categoryKey] = (optionCountByCategory[categoryKey] || 0) + 1;
+        const optionNumber = style ? ++headUnitOptionCount : optionCountByCategory[categoryKey];
 
-        let usePartsName = '';
-        let usePartsPrice = 0;
-
-        if(item.category.toLowerCase() === 'indash av' && useAerpro && apSelectedItems.length){
-          usePartsName = apSKUsUsed.join(', ');
-          usePartsPrice = apPartsTotalUsed;
+        let group = groups.get(style);
+        if (style && !group){
+          const parts = useAerpro ? selectedApItems(style).map(part => ({...part})) : [];
+          group = {style, parts, total: apTotalForStyle(style, parts), cards: []};
+          groups.set(style, group);
+          section.blocks.push(group);
         }
+        const usePartsPrice = group?.total || 0;
+        const usePartsSkus = group?.parts.map(part => part.sku) || [];
 
         const itemExtras = extras.filter(e => e.checked && e.category && e.category.toLowerCase() === item.category.toLowerCase());
         const itemExtrasTotal = itemExtras.reduce((t,e)=>t+e.price,0);
         const totalInstalled = (item.price||0) + (item.install||0) + (usePartsPrice||0) + itemExtrasTotal;
 
-        productHtml += `
+        const titleTag = showSectionHeadings ? (style ? 'h4' : 'h3') : 'h2';
+        const titleStyle = showSectionHeadings ? ' style="font-size:24px;margin:0.83em 0;"' : '';
+        const card = `
         <div style="font-family:Arial,sans-serif;max-width:640px;padding:10px;border:1px solid #ddd;margin-bottom:20px;">
-          <h2>📦 <span style="color:#0066cc;">${item.brand} ${item.model}</span></h2>
+          <${titleTag}${titleStyle}>📦 <span style="color:#0066cc;">${item.brand} ${item.model}</span></${titleTag}>
           ${item.imgUrl ? `<img src="${item.imgUrl}" alt="${(item.brand||'') + ' ' + (item.model||'')}" style="width:100%;max-width:360px;height:auto;display:block;margin:10px auto 12px auto;border-radius:8px;" />` : ''}
           <p><strong>🔍 Description:</strong> ${item.desc}</p>
           ${item.productUrl ? `<div style="margin:8px 0 12px 0;"><a href="${item.productUrl}" style="display:inline-block;background-color:#9b59b6;color:#ffffff;text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:bold;">View Full Product Details</a></div>` : ''}
           ${showKeyFeatures && item.keyFeat ? `<p><strong>🌟 Key Features:</strong><br />${item.keyFeat}</p>` : ''}
-          ${item.category.toLowerCase() === 'indash av' ? `
+          ${usePartsSkus.length ? `
             <p>🔧 <strong>Included Installation Parts:</strong></p>
-            ${usePartsName ? `<ul style="margin-top:0;margin-bottom:10px;padding-left:20px;">${usePartsName.split(',').map(part => `<li>${part.trim()}</li>`).join('')}</ul>` : ''}` : ''}
+            <ul style="margin-top:0;margin-bottom:10px;padding-left:20px;">${usePartsSkus.map(sku => `<li>${sku}</li>`).join('')}</ul>` : ''}
           ${itemExtras.length ? `
             <div style="margin-top:10px;">
               <p><strong>🛠 Optional Extras:</strong></p>
@@ -1007,22 +1444,9 @@ byId('apFilter')?.addEventListener('input', ()=>{});
             ${(item.recommended || item.popular) ? `<div style="margin-top:6px;font-size:14px;color:#6b21a8;font-weight:bold;">${item.recommended ? '⭐ Recommended' : '🔥 Popular'}</div>` : ''}
           </div>
         </div>`;
+        if (group) group.cards.push(card);
+        else section.blocks.push({cards: [card]});
       });
-
-      const manualUrls = (manualShowcase||'').split(',').map(u => u.trim()).filter(Boolean);
-      const selectedUrls = Array.from(selectedShowcaseUrls.values());
-      const finalShowcase = [...new Set([...selectedUrls, ...manualUrls])];
-
-      let showcaseHtml = '';
-      if(finalShowcase.length){
-        showcaseHtml = `
-          <div style="margin:30px 0;">
-            <p style="font-weight:bold;">📸 Some examples of completed jobs:</p>
-            <div class="email-showcase">
-              ${finalShowcase.map(url => `<img src="${url}" />`).join('')}
-            </div>
-          </div>`;
-      }
 
       const firstCat = selected[0]?.category?.toLowerCase() || '';
 let opening = '';
@@ -1042,63 +1466,11 @@ if (firstCat && categoryOpenings[firstCat]) {
 }
 
 
-      const oemHtml = (selectedOEMUrl || byId('oemRadioManual').value.trim()) ? `
+      const oemHtml = (oemUrl) ? `
         <div style="margin:16px 0 24px 0; padding:12px; border:1px solid #ddd; border-radius:8px; background:#fff;">
           <p style="margin:0 0 8px 0; font-weight:bold;">Before: OEM radio (to confirm the dash)</p>
-          <img src="${selectedOEMUrl || byId('oemRadioManual').value.trim()}" style="max-width:300px; width:100%; border-radius:6px;" alt="OEM radio">
+          <img src="${oemUrl}" style="max-width:300px; width:100%; border-radius:6px;" alt="OEM radio">
         </div>` : '';
-
-      let aerproEmailBlock = '';
-      if (byId('useAerproInQuote').checked && apItems.length){
-        const chosen = apItems.filter(i => apSelectedSkus.has(i.sku));
-        if (chosen.length){
-
-          // Email-safe 2-column table layout (best compatibility with iOS Mail paste):
-          // - Always renders 2 items per row on desktop and mobile
-          // - Uses only tables + inline styles (no grid/flex/classes)
-          let rowsHtml = '';
-          for (let idx = 0; idx < chosen.length; idx += 2) {
-            const a = chosen[idx];
-            const b = chosen[idx + 1];
-
-            const cell = (i) => {
-              if (!i) return `<td width="50%" style="padding:6px; vertical-align:top;"></td>`;
-              return `
-                <td width="50%" style="padding:6px; vertical-align:top;">
-                  <table width="100%" cellpadding="0" cellspacing="0" border="0"
-                    style="border:1px solid #ddd; border-radius:8px; background:#fff; border-collapse:separate;">
-                    <tr>
-                      <td style="padding:8px; vertical-align:middle; width:84px;">
-                        ${i.img ? `<img src="${i.img}" alt="${(i.title||'').replace(/"/g,'&quot;')}"
-                          style="width:74px; height:74px; object-fit:contain; border-radius:6px; display:block;" />` : ``}
-                      </td>
-                      <td style="padding:8px; vertical-align:middle; font-family:Arial,sans-serif;">
-                        <div style="font-size:13px; font-weight:bold; margin-bottom:4px; color:#111;">${i.title}</div>
-                        <div style="font-size:12px; color:#374151; margin-bottom:2px;">SKU: ${i.sku}</div>
-                        <div style="font-size:12px; color:#111; font-weight:bold;">${money(i.adjPrice)}</div>
-                      </td>
-                    </tr>
-                  </table>
-                </td>
-              `;
-            };
-
-            rowsHtml += `<tr>${cell(a)}${cell(b)}</tr>`;
-          }
-
-          aerproEmailBlock = `
-            <div style="margin:14px 0 22px; padding:12px; border:1px solid #e5e7eb; border-radius:10px; background:#fff; font-family:Arial,sans-serif;">
-              <p style="margin:0 0 10px 0; font-weight:bold;">Vehicle-specific conversion parts ${apVehicleLabel ? `for ${apVehicleLabel}` : ''}</p>
-
-              <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
-                ${rowsHtml}
-              </table>
-
-              <div style="margin-top:6px; font-weight:bold; font-size:14px;">Parts subtotal: ${money(parseFloat(byId('apPartsTotal').value||'0'))}</div>
-            </div>
-          `;
-}
-      }
 
       const closing = `
         <p>I hope this information has been helpful in guiding you toward the right upgrade for your vehicle.</p>
@@ -1106,55 +1478,77 @@ if (firstCat && categoryOpenings[firstCat]) {
         <p>If you have any questions or want to lock in a booking, don’t hesitate to get in touch.</p>
         <p>Kind regards,<br>Shane</p>`;
 
-      byId('quotePreview').innerHTML = `
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
-          <tr>
-            <td align="center" style="padding:0;">
-              <!-- Email container -->
-              <table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse; width:100%; max-width:640px;">
-                <tr>
-                  <td style="font-family:Arial,sans-serif; padding:20px;">
-                    <p style="margin:0 0 10px 0;"><strong>Email:</strong> ${customerEmail}</p>
-                    <div style="border:1px solid #e5e7eb; border-radius:10px; padding:12px; margin:0 0 18px 0;">${opening}</div>
-                    ${oemHtml}
+      const sectionEntries = [...sections.entries()];
+      const firstAudioSection = sectionEntries.findIndex(([key]) => key.startsWith('audio:'));
+      const audioSections = ['speakers','amplifiers','subwoofers','other']
+        .map(group => sections.get('audio:' + group)).filter(Boolean);
+      const orderedSections = sectionEntries.flatMap(([key, section], idx) => {
+        if (!key.startsWith('audio:')) return [section];
+        return idx === firstAudioSection ? audioSections : [];
+      });
 
-                    <p style="text-align:center;font-weight:bold; margin:18px 0 10px 0;">
-                      Enjoy convenient on-site installation within our local service area — bringing professional car tech upgrades directly to you.
-                    </p>
+      const quotedVehicleLabel = apVehicleLabel;
+      renderLastQuote = () => {
+        const showPricing = byId('showVehiclePartsPricing').checked;
+        const productHtml = orderedSections.map(section => {
+          const sectionHeading = showSectionHeadings ? quoteSectionHeading(section.label, section.optionCount) : '';
+          return sectionHeading + section.blocks.map(block => {
+            if (!block.style) return block.cards.join('');
+            const styleTag = showSectionHeadings ? 'h3' : 'h2';
+            const heading = `<${styleTag} style="font-size:18px;margin:14px 0 8px;color:#49285a;">${headUnitStyleNames[block.style]}</${styleTag}>`;
+            const parts = buildVehiclePartsQuote(block.parts, block.total, quotedVehicleLabel, showPricing);
+            return heading + parts + block.cards.join('');
+          }).join('');
+        }).join('');
+        byId('quotePreview').innerHTML = `
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+            <tr>
+              <td align="center" style="padding:0;">
+                <!-- Email container -->
+                <table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse; width:100%; max-width:640px;">
+                  <tr>
+                    <td style="font-family:Arial,sans-serif; padding:20px;">
+                      <p style="margin:0 0 10px 0;"><strong>Email:</strong> ${customerEmail}</p>
+                      <div style="border:1px solid #e5e7eb; border-radius:10px; padding:12px; margin:0 0 18px 0;">${opening}</div>
+                      ${oemHtml}
 
-                    <img src="https://static.wixstatic.com/media/4abfde_eceea2aff22e4bc5aa317c57c9aed84b~mv2.jpg/v1/fill/w_702,h_450,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Service-Area-2.jpg"
-                         alt="Service Area"
-                         style="width:100%; max-width:640px; border-radius:4px; display:block; margin:0 0 18px 0;" />
+                      <p style="text-align:center;font-weight:bold; margin:18px 0 10px 0;">
+                        Enjoy convenient on-site installation within our local service area — bringing professional car tech upgrades directly to you.
+                      </p>
 
-                    ${aerproEmailBlock}
-                    ${productHtml}
-                    ${showcaseHtml}
-                    ${closing}
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-        </table>`;
-    
-      // Build a copy-friendly fragment containing only the selected parts + products
-      lastItemsOnlyHtml = `
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
-          <tr>
-            <td align="center" style="padding:0;">
-              <table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse; width:100%; max-width:640px;">
-                <tr>
-                  <td style="font-family:Arial,sans-serif; padding:0 20px 20px 20px;">
-                    ${aerproEmailBlock}
-                    ${productHtml}
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-        </table>
-      `;
-}
+                      <img src="https://static.wixstatic.com/media/4abfde_eceea2aff22e4bc5aa317c57c9aed84b~mv2.jpg/v1/fill/w_702,h_450,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Service-Area-2.jpg"
+                           alt="Service Area"
+                           style="width:100%; max-width:640px; border-radius:4px; display:block; margin:0 0 18px 0;" />
+
+                      ${productHtml}
+
+                      ${closing}
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>`;
+
+        // Build a copy-friendly fragment containing only the selected parts + products
+        lastItemsOnlyHtml = `
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+            <tr>
+              <td align="center" style="padding:0;">
+                <table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse; width:100%; max-width:640px;">
+                  <tr>
+                    <td style="font-family:Arial,sans-serif; padding:0 20px 20px 20px;">
+                      ${productHtml}
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+        `;
+      };
+      renderLastQuote();
+    }
 
 
     function copyPlainTextFallback(htmlString){
@@ -1181,6 +1575,7 @@ if (firstCat && categoryOpenings[firstCat]) {
 
 function copyQuoteHtml(){
       const html = byId('quotePreview').innerHTML;
+      if (!html){ alert('Generate a quote first.'); return; }
       if (navigator.clipboard && window.ClipboardItem) {
         const blob = new Blob([html], { type: "text/html" });
         const data = [new ClipboardItem({ "text/html": blob })];
