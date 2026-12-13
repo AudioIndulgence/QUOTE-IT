@@ -52,39 +52,58 @@
     .email-parts-meta b { display:block; margin-bottom:2px; }
     .ap-diag { background:#fff7ed; border:1px solid #f59e0b; color:#92400e; padding:8px 10px; border-radius:8px; font-size:12px; margin:6px 0 0; white-space:pre-wrap; }
   
-  #refreshQuoteBtn{
-    position: fixed;
-    top: calc(env(safe-area-inset-top, 0px) + 70px);
-    right: 20px;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: none;
-    background: #e5e7eb;
-    color: #111;
-    font-size: 18px;
-    cursor: pointer;
-    opacity: 0.6;
-    z-index: 9999;
-  }
-  #refreshQuoteBtn:hover{
-    opacity: 1;
-    background: #d1d5db;
-  }
+    #quoteShortcuts {
+      position:fixed; top:calc(12px + env(safe-area-inset-top, 0px));
+      right:max(12px, env(safe-area-inset-right, 0px)); z-index:9999;
+      display:flex; align-items:center; gap:6px;
+    }
+    #quoteShortcuts button {
+      box-sizing:border-box; min-height:44px; margin:0;
+      border:1px solid #d6c6dd; border-radius:22px; cursor:pointer;
+      box-shadow:0 2px 6px #25152e20;
+    }
+    #viewQuoteBtn {
+      display:inline-flex; align-items:center; justify-content:center; gap:6px;
+      padding:3px 9px 3px 11px; color:#fff; background:#71398a;
+      font:700 13px Arial,sans-serif; white-space:nowrap;
+    }
+    #viewQuoteBtn:not(:disabled):hover { background:#602876; }
+    #viewQuoteBtn:disabled {
+      color:#594660; background:#f7f2f9; cursor:default; box-shadow:none;
+    }
+    #viewQuoteCount {
+      min-width:20px; height:20px; padding:0 3px; box-sizing:border-box;
+      display:grid; place-items:center; border-radius:12px;
+      background:#fff; color:#49285a; font-size:11px; font-variant-numeric:tabular-nums;
+    }
+    #refreshQuoteBtn {
+      width:44px; color:#111; background:#f1edf3; font-size:21px;
+    }
+    #refreshQuoteBtn:hover { background:#e4dce9; }
+    #quoteShortcuts button:focus-visible, #quoteOutput:focus-visible {
+      outline:2px solid #71398a; outline-offset:3px;
+    }
+    #quoteOutput { scroll-margin-top:calc(68px + env(safe-area-inset-top, 0px)); }
+    @media (max-width:1040px) {
+      #quoteAppTitle { padding-inline-end:160px; }
+    }
+    @media (max-width:520px) {
+      #quoteAppTitle { font-size:clamp(18px, 4.6vw, 24px); }
+    }
 
     .fitment-filters { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px; }
     .fitment-filters[hidden], .fitment-filters button[hidden], #headUnitPartsPanel[hidden],
     #headUnitChooseStyle[hidden], #headUnitVehicleNotice[hidden] { display:none; }
     #headUnitChooseStyle, #headUnitVehicleNotice { margin:4px 0 10px; color:#62506c; font-size:13px; }
-    .head-unit-category, .audio-category { font:inherit; font-weight:bold; }
+    .head-unit-category, .audio-category, .dash-camera-category { font:inherit; font-weight:bold; }
     #audioSpeakerFilters, #audioSubwooferFilters {
       display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin:0 0 10px;
     }
-    #audioSpeakerFilters[hidden], #audioSubwooferFilters[hidden], #audioSelectionNotice[hidden] { display:none; }
+    #audioSpeakerFilters[hidden], #audioSubwooferFilters[hidden], #audioSelectionNotice[hidden], #dashSelectionNotice[hidden] { display:none; }
     #audioSpeakerFilters .fitment-filters, #audioSubwooferFilters .fitment-filters { margin:0; }
     .audio-size-label { display:inline-flex; align-items:center; gap:6px; font-size:14px; }
     .audio-size-label select { min-height:40px; border:1px solid #d5b8df; border-radius:8px; padding:4px 8px; background:#fff; font:inherit; }
-    #audioSelectionNotice { color:#62506c; font-size:13px; margin:6px 0 10px; }
+    #audioSelectionNotice, #dashSelectionNotice { color:#62506c; font-size:13px; margin:6px 0 10px; }
     .fitment-count { margin-inline-start:5px; font-size:11px; color:#633c72; white-space:nowrap; }
     #headUnitPartsPanel h3 { margin-bottom:4px; }
     #headUnitPartsPanel .ap-hint { margin-top:2px; }
@@ -148,8 +167,13 @@
 </style>
 </head>
 <body>
-  <button id="refreshQuoteBtn" title="New Quote (Refresh)" onclick="window.location.reload();">↻</button>
-  <h2>Car Audio Email Quote Generator</h2>
+  <div id="quoteShortcuts" role="group" aria-label="Quote shortcuts">
+    <button type="button" id="viewQuoteBtn" aria-label="View quote: 0 products selected" aria-controls="quoteOutput" disabled>
+      View quote <span id="viewQuoteCount" aria-hidden="true">0</span>
+    </button>
+    <button type="button" id="refreshQuoteBtn" title="New Quote (Refresh)" aria-label="Reset quote" onclick="window.location.reload();">↻</button>
+  </div>
+  <h2 id="quoteAppTitle">Car Audio Email Quote Generator</h2>
   <!-- Category Selector + Product Search (search hidden for future use) -->
   <div class="category-bar" id="categoryButtons"></div>
   <div id="headUnitFitmentFilters" class="fitment-filters" role="group" aria-label="Head unit styles" hidden>
@@ -159,6 +183,7 @@
     <button type="button" data-fitment="untagged" aria-pressed="false" aria-controls="headUnitPartsPanel productsList" hidden>Untagged<span class="fitment-count" hidden></span></button>
   </div>
   <p id="headUnitChooseStyle" hidden>Choose a style to see units and vehicle parts.</p>
+  <div id="dashCameraFilters" class="fitment-filters" role="group" aria-label="Dash camera groups" hidden></div>
   <div id="audioGroupFilters" class="fitment-filters" role="group" aria-label="Audio groups" hidden>
     <button type="button" data-audio-group="speakers" aria-pressed="false" aria-controls="productsList">Speakers <span class="fitment-count" hidden></span></button>
     <button type="button" data-audio-group="amplifiers" aria-pressed="false" aria-controls="productsList">Amplifiers <span class="fitment-count" hidden></span></button>
@@ -277,6 +302,7 @@
     </div>
   </div>
   <p id="audioSelectionNotice" role="status" hidden></p>
+  <p id="dashSelectionNotice" role="status" hidden></p>
   <div id="productsList"></div>
 
   <hr />
@@ -302,13 +328,15 @@
     <input id="showVehiclePartsPricing" type="checkbox" autocomplete="off" />
     Show Vehicle Parts Pricing in Quote
   </label>
-  <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;">
-    <button class="btn" id="generateBtn">Generate Quote</button>
-            <button class="btn" id="copyItemsHtmlBtn">📋 Copy Items Only</button>
-<button class="btn" id="copyHtmlBtn">📋 Copy Quote with Images</button>
-  </div>
+  <section id="quoteOutput" tabindex="-1" aria-label="Quote preview">
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;">
+      <button class="btn" id="generateBtn">Generate Quote</button>
+      <button class="btn" id="copyItemsHtmlBtn">📋 Copy Items Only</button>
+      <button class="btn" id="copyHtmlBtn">📋 Copy Quote with Images</button>
+    </div>
 
-  <div id="quotePreview" class="quote-preview"></div>
+    <div id="quotePreview" class="quote-preview"></div>
+  </section>
 
   <!-- We’ll insert jQuery + plugin dynamically if missing -->
   <script>
@@ -401,6 +429,9 @@
       receiver: 'Radio Receivers',
       untagged: 'Other Head Units'
     });
+    let dashCamerasActive = false;
+    let selectedDashGroup = '';
+    let dashCameraGroups = [];
     let audioActive = false;
     let selectedAudioGroup = '';
     let selectedSpeakerType = 'all';
@@ -607,7 +638,9 @@
       ]);
 
       products = parseProductsRows(prodRows);
+      updateViewQuoteCount();
       populateSpeakerSizes();
+      populateDashCameraGroups();
       console.log('Loaded products from tab:', PRODUCTS_TAB, 'count:', products.length);
 
       extras = (extrasRows||[]).slice(1).map((row, idx) => ({
@@ -670,11 +703,19 @@
       bar.innerHTML = '';
       let headUnitsButtonAdded = false;
       let audioButtonAdded = false;
+      let dashButtonAdded = false;
       allCategories.forEach(cat => {
         if (isHeadUnitCategory(cat)){
           if (!headUnitsButtonAdded){
             bar.innerHTML += `<button type="button" class="category-toggle head-unit-category ${headUnitsActive ? 'active' : ''}" aria-pressed="${headUnitsActive}" aria-controls="headUnitFitmentFilters" onclick="toggleHeadUnits()">Head Units</button>`;
             headUnitsButtonAdded = true;
+          }
+          return;
+        }
+        if (dashCategoryPrefix.test(cat)){
+          if (!dashButtonAdded){
+            bar.innerHTML += `<button type="button" id="dashCameraToggle" class="category-toggle dash-camera-category ${dashCamerasActive ? 'active' : ''}" aria-pressed="${dashCamerasActive}" aria-controls="dashCameraFilters" onclick="toggleDashCameras()">Dash Cameras</button>`;
+            dashButtonAdded = true;
           }
           return;
         }
@@ -757,6 +798,94 @@
         renderApProducts();
       });
     });
+
+    const dashCategoryPrefix = /^\s*dash[\s-]*cam(?:era)?s?\b/i;
+    const dashBrandLabels = new Map([
+      ['blackvue', 'BlackVue'], ['roadvue', 'RoadVue'], ['thinkware', 'Thinkware']
+    ]);
+
+    // Keep each source category unchanged for pricing, optional extras and introductions.
+    function dashGroupFor(product){
+      const category = product.category || '';
+      const prefix = category.match(dashCategoryPrefix);
+      if (!prefix) return null;
+      const suffix = category.slice(prefix[0].length).replace(/^[\s(:–—-]+|[\s)]+$/g, '');
+      const suffixKey = normalizeHeaderName(suffix).replace(/ /g, '');
+      if (['extra','extras','accessory','accessories'].includes(suffixKey)){
+        return {key:'extras', label:'Extras', rank:4};
+      }
+      const brand = suffix || String(product.brand ?? '').trim();
+      const brandKey = normalizeHeaderName(brand).replace(/ /g, '');
+      if (!brandKey) return {key:'other', label:'Other', rank:3};
+      const rank = brandKey === 'blackvue' ? 0 : brandKey === 'roadvue' ? 1 : 2;
+      return {key:'brand:' + brandKey, label:dashBrandLabels.get(brandKey) || brand, rank};
+    }
+
+    function groupDashProducts(items){
+      const groups = new Map();
+      items.forEach(item => {
+        const group = dashGroupFor(item);
+        if (!group) return;
+        if (!groups.has(group.key)) groups.set(group.key, {...group, items:[]});
+        groups.get(group.key).items.push(item);
+      });
+      return [...groups.values()].sort((a,b) => a.rank - b.rank || a.label.localeCompare(b.label));
+    }
+
+    function populateDashCameraGroups(){
+      const panel = byId('dashCameraFilters');
+      dashCameraGroups = groupDashProducts(products);
+      if (!dashCameraGroups.some(group => group.key === selectedDashGroup)) selectedDashGroup = '';
+      panel.replaceChildren(...dashCameraGroups.map(group => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.dashGroup = group.key;
+        button.textContent = group.label;
+        button.setAttribute('aria-controls','productsList');
+        const badge = document.createElement('span');
+        badge.className = 'fitment-count';
+        badge.hidden = true;
+        button.append(badge);
+        button.addEventListener('click', () => {
+          selectedDashGroup = group.key;
+          renderProductList();
+        });
+        return button;
+      }));
+    }
+
+    function renderDashSelections(){
+      const panel = byId('dashCameraFilters');
+      panel.hidden = !dashCamerasActive;
+      if (!dashCamerasActive) {
+        byId('dashSelectionNotice').hidden = true;
+        return;
+      }
+      const counts = new Map(dashCameraGroups.map(group =>
+        [group.key, group.items.filter(item => item.checked).length]));
+      panel.querySelectorAll('button[data-dash-group]').forEach(button => {
+        const key = button.dataset.dashGroup;
+        button.setAttribute('aria-pressed', String(key === selectedDashGroup));
+        const badge = button.querySelector('.fitment-count');
+        const count = counts.get(key) || 0;
+        badge.hidden = !count;
+        badge.textContent = count ? `${count} selected` : '';
+      });
+      const hidden = [...counts.entries()].reduce((total, [key,count]) =>
+        total + (key === selectedDashGroup ? 0 : count), 0);
+      const notice = byId('dashSelectionNotice');
+      notice.hidden = !hidden;
+      notice.textContent = !hidden ? '' : hidden === 1
+        ? '1 dash camera item is outside this view and will stay in the quote.'
+        : `${hidden} dash camera items are outside this view and will stay in the quote.`;
+    }
+
+    window.toggleDashCameras = () => {
+      dashCamerasActive = !dashCamerasActive;
+      renderCategoryButtons();
+      renderProductList();
+      byId('dashCameraToggle').focus({preventScroll:true});
+    };
 
     function isAudioCategory(category){
       return ['speakers','audio'].includes(category.trim().toLowerCase());
@@ -855,18 +984,25 @@
     function renderProductList(){
       renderHeadUnitWorkspace();
       renderAudioWorkspace();
+      renderDashSelections();
       const div = byId('productsList');
       const query = byId('productSearch').value.trim();
       div.innerHTML = '';
       let filtered = products.filter(p => {
         const style = headUnitStyle(p);
         if (style) return headUnitsActive && style === selectedHeadUnitFitment;
+        const dash = dashGroupFor(p);
+        if (dash) return dashCamerasActive && dash.key === selectedDashGroup;
         const group = audioGroupFor(p);
         if (group) return matchesAudioView(p, group);
         return selectedCategories.includes(p.category);
       });
       if (!selectedCategories.length && !(headUnitsActive && selectedHeadUnitFitment) &&
-          !(audioActive && selectedAudioGroup)){
+          !(audioActive && selectedAudioGroup) && !(dashCamerasActive && selectedDashGroup)){
+        if (dashCamerasActive){
+          div.textContent = 'Choose a dash camera brand or Extras above.';
+          return;
+        }
         if (audioActive){
           div.textContent = 'Choose an Audio group above to see its products.';
           return;
@@ -908,7 +1044,9 @@
       const p = products.find(x => x.id === id);
       if (p){
         p.checked = !p.checked;
+        updateViewQuoteCount();
         renderAudioSelections();
+        renderDashSelections();
         renderExtrasList();
       }
     };
@@ -1280,6 +1418,26 @@ Total: ${money(total)}`;
     let renderLastQuote = null;
 
 // ===================== QUOTE BUILD ======================
+    function updateViewQuoteCount(){
+      const count = products.filter(product => product.checked).length;
+      const button = byId('viewQuoteBtn');
+      button.disabled = count === 0;
+      button.setAttribute('aria-label', `View quote: ${count} ${count === 1 ? 'product' : 'products'} selected`);
+      byId('viewQuoteCount').textContent = String(count);
+    }
+
+    function jumpToGeneratedQuote(){
+      // Commit an edited price or part total before generating on touch browsers.
+      const activeInput = document.activeElement;
+      if (activeInput?.matches('input, textarea, select')) activeInput.blur();
+      if (!generateQuote()) return;
+      const output = byId('quoteOutput');
+      output.focus({preventScroll:true});
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      output.scrollIntoView({block:'start', behavior:reducedMotion ? 'instant' : 'smooth'});
+    }
+
+    byId('viewQuoteBtn').addEventListener('click', jumpToGeneratedQuote);
     byId('generateBtn').addEventListener('click', generateQuote);
     byId('showVehiclePartsPricing').addEventListener('change', () => renderLastQuote?.());
     byId('copyHtmlBtn').addEventListener('click', copyQuoteHtml);
@@ -1334,8 +1492,9 @@ byId('apFilter')?.addEventListener('input', ()=>{});
       `;
     }
 
-    function quoteSectionFor(item, style){
+    function quoteSectionFor(item, style, dash){
       if (style) return {key: 'head-units', label: 'Head Unit'};
+      if (dash) return {key: 'dash-cameras', label: 'Dash Camera'};
       const audioGroup = audioGroupFor(item);
       if (audioGroup){
         const labels = {speakers: 'Speaker', amplifiers: 'Amplifier', subwoofers: 'Subwoofer', other: 'Other Audio'};
@@ -1344,9 +1503,6 @@ byId('apFilter')?.addEventListener('input', ()=>{});
       const category = item.category?.trim() || 'Product';
       const key = normalizeHeaderName(category);
       const labels = new Map([
-        ['dash cameras blackvue', 'BlackVue Dash Camera'],
-        ['dash cameras roadvue', 'RoadVue Dash Camera'],
-        ['dash cameras', 'Dash Camera'],
         ['camera kits', 'Camera Kit'],
         ['installation', 'Installation'],
         ['integration', 'Integration'],
@@ -1355,8 +1511,12 @@ byId('apFilter')?.addEventListener('input', ()=>{});
       return {key: 'category:' + key, label: labels.get(key) || category};
     }
 
+    function escapeQuoteHeading(label){
+      return label.replace(/[&<>]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;'})[ch]);
+    }
+
     function quoteSectionHeading(label, count){
-      const text = label.replace(/[&<>]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;'})[ch]);
+      const text = escapeQuoteHeading(label);
       return `<h2 style="font-family:Arial,sans-serif;font-size:20px;line-height:1.25;margin:22px 0 12px;padding:10px 12px;color:#49285a;background-color:#f5edfa;border-left:4px solid #9b59b6;">${text} ${count === 1 ? 'Option' : 'Options'}</h2>`;
     }
 
@@ -1372,49 +1532,55 @@ byId('apFilter')?.addEventListener('input', ()=>{});
 
 
       const selected = products.filter(p => p.checked);
-      if(!selected.length){ alert('No products selected.'); return; }
+      if(!selected.length){ alert('No products selected.'); return false; }
 
       const headUnits = selected.filter(headUnitStyle);
       const sortedHeadUnits = Object.keys(headUnitStyleNames).flatMap(
         style => headUnits.filter(item => headUnitStyle(item) === style)
       );
       const firstHeadIdx = selected.findIndex(headUnitStyle);
+      const dashGroups = groupDashProducts(selected);
+      const dashByItem = new Map(dashGroups.flatMap(group => group.items.map(item => [item, group])));
+      const sortedDashItems = dashGroups.flatMap(group => group.items);
+      const firstDashIdx = selected.findIndex(item => dashByItem.has(item));
       const quoteItems = selected.flatMap((item, idx) => {
-        if (!headUnitStyle(item)) return [item];
-        return idx === firstHeadIdx ? sortedHeadUnits : [];
+        if (headUnitStyle(item)) return idx === firstHeadIdx ? sortedHeadUnits : [];
+        if (dashByItem.has(item)) return idx === firstDashIdx ? sortedDashItems : [];
+        return [item];
       });
 
       const groups = new Map();
       const sections = new Map();
       const showSectionHeadings = selected.length > 1;
-      const optionCountByCategory = {};
-      let headUnitOptionCount = 0;
 
       quoteItems.forEach(item => {
         const style = headUnitStyle(item);
-        const {key:sectionKey, label} = quoteSectionFor(item, style);
+        const dash = dashByItem.get(item);
+        const {key:sectionKey, label} = quoteSectionFor(item, style, dash);
         if (!sections.has(sectionKey)) sections.set(sectionKey, {label, optionCount: 0, blocks: []});
         const section = sections.get(sectionKey);
-        section.optionCount++;
-        const categoryKey = (item.category || 'Other').toLowerCase();
-        if (!style) optionCountByCategory[categoryKey] = (optionCountByCategory[categoryKey] || 0) + 1;
-        const optionNumber = style ? ++headUnitOptionCount : optionCountByCategory[categoryKey];
+        const optionNumber = ++section.optionCount;
 
-        let group = groups.get(style);
+        const groupKey = style ? 'head:' + style : dash ? 'dash:' + dash.key : '';
+        let group = groups.get(groupKey);
         if (style && !group){
           const parts = useAerpro ? selectedApItems(style).map(part => ({...part})) : [];
           group = {style, parts, total: apTotalForStyle(style, parts), cards: []};
-          groups.set(style, group);
+          groups.set(groupKey, group);
+          section.blocks.push(group);
+        } else if (dash && !group){
+          group = {dashLabel: dash.key === 'extras' ? 'Dash Camera Extras' : dash.label, cards: []};
+          groups.set(groupKey, group);
           section.blocks.push(group);
         }
         const usePartsPrice = group?.total || 0;
-        const usePartsSkus = group?.parts.map(part => part.sku) || [];
+        const usePartsSkus = group?.parts?.map(part => part.sku) || [];
 
         const itemExtras = extras.filter(e => e.checked && e.category && e.category.toLowerCase() === item.category.toLowerCase());
         const itemExtrasTotal = itemExtras.reduce((t,e)=>t+e.price,0);
         const totalInstalled = (item.price||0) + (item.install||0) + (usePartsPrice||0) + itemExtrasTotal;
 
-        const titleTag = showSectionHeadings ? (style ? 'h4' : 'h3') : 'h2';
+        const titleTag = showSectionHeadings ? (style || dash ? 'h4' : 'h3') : 'h2';
         const titleStyle = showSectionHeadings ? ' style="font-size:24px;margin:0.83em 0;"' : '';
         const card = `
         <div style="font-family:Arial,sans-serif;max-width:640px;padding:10px;border:1px solid #ddd;margin-bottom:20px;">
@@ -1493,6 +1659,9 @@ if (firstCat && categoryOpenings[firstCat]) {
         const productHtml = orderedSections.map(section => {
           const sectionHeading = showSectionHeadings ? quoteSectionHeading(section.label, section.optionCount) : '';
           return sectionHeading + section.blocks.map(block => {
+            if (block.dashLabel && showSectionHeadings){
+              return `<h3 style="font-size:18px;margin:14px 0 8px;color:#49285a;">${escapeQuoteHeading(block.dashLabel)}</h3>` + block.cards.join('');
+            }
             if (!block.style) return block.cards.join('');
             const styleTag = showSectionHeadings ? 'h3' : 'h2';
             const heading = `<${styleTag} style="font-size:18px;margin:14px 0 8px;color:#49285a;">${headUnitStyleNames[block.style]}</${styleTag}>`;
@@ -1548,6 +1717,7 @@ if (firstCat && categoryOpenings[firstCat]) {
         `;
       };
       renderLastQuote();
+      return true;
     }
 
 
